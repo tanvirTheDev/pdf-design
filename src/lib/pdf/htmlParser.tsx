@@ -103,7 +103,7 @@ function renderBlock(node: ChildNode, ctx: ParseContext, key: number): PdfNode {
     const text = (node.textContent || "").trim();
     if (!text) return null;
     return (
-      <Text key={key} style={{ fontSize: ctx.fontSize, fontFamily: ctx.fontFamily, marginBottom: 6 }}>
+      <Text key={key} style={{ fontSize: ctx.fontSize, fontFamily: ctx.fontFamily, marginBottom: 6, flexWrap: "wrap" }}>
         {text}
       </Text>
     );
@@ -117,7 +117,7 @@ function renderBlock(node: ChildNode, ctx: ParseContext, key: number): PdfNode {
   switch (tag) {
     case "p":
       return (
-        <Text key={key} style={{ fontSize: ctx.fontSize, fontFamily: ctx.fontFamily, marginBottom: 8, textAlign: textAlign || "left", lineHeight: 1.5 }}>
+        <Text key={key} style={{ fontSize: ctx.fontSize, fontFamily: ctx.fontFamily, marginBottom: 8, textAlign: textAlign || "left", lineHeight: 1.5, flexWrap: "wrap" }}>
           {renderInline(el.childNodes, ctx)}
         </Text>
       );

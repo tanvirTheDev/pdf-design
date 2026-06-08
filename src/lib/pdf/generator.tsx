@@ -14,7 +14,17 @@ import {
 } from "@/lib/utils";
 import { parseHtmlForPdf } from "./htmlParser";
 
-Font.registerHyphenationCallback((word) => [word]);
+// Break extremely long words so they wrap inside page margins
+Font.registerHyphenationCallback((word) => {
+  if (word.length > 20) {
+    const chunks: string[] = [];
+    for (let i = 0; i < word.length; i += 20) {
+      chunks.push(word.slice(i, i + 20));
+    }
+    return chunks;
+  }
+  return [word];
+});
 
 function getMargins(layout: PageLayoutSettings) {
   if (layout.marginPreset === "custom") {
@@ -137,7 +147,7 @@ function PdfDocumentComponent({
         <View style={{ height: 2, backgroundColor: style.primaryColor, marginBottom: 14, borderRadius: 1 }} />
 
         {/* RICH CONTENT */}
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, width: "100%" }}>
           {htmlContent}
         </View>
 

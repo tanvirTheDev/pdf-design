@@ -85,7 +85,8 @@ function buildPreviewHtml(params: {
 <head>
 <meta charset="utf-8">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; word-break: break-word; overflow-wrap: break-word; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body {
     font-family: ${fontFamily}, sans-serif;
     font-size: ${fontSize}px;
@@ -95,16 +96,16 @@ function buildPreviewHtml(params: {
     padding-bottom: ${footerEnabled ? "48px" : "24px"};
     line-height: 1.6;
   }
-  h1,h2,h3,h4 { margin: 12px 0 6px; }
-  p { margin: 0 0 8px; }
+  h1,h2,h3,h4 { margin: 12px 0 6px; max-width: 100%; }
+  p { margin: 0 0 8px; max-width: 100%; }
   ul,ol { margin: 0 0 8px 20px; }
   li { margin-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-  td,th { border: 1px solid #e5e7eb; padding: 6px 8px; font-size: ${fontSize - 1}px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; table-layout: fixed; }
+  td,th { border: 1px solid #e5e7eb; padding: 6px 8px; font-size: ${fontSize - 1}px; word-break: break-word; }
   th { background: #f3f4f6; font-weight: bold; }
   blockquote { border-left: 3px solid ${primaryColor}; padding-left: 12px; margin: 8px 0; color: #555; }
   a { color: ${primaryColor}; }
-  img { max-width: 100%; }
+  img { max-width: 100%; display: block; }
   hr { border: none; border-top: 1px solid #e5e7eb; margin: 12px 0; }
   pre { background: #f3f4f6; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
   code { background: #f3f4f6; padding: 1px 4px; border-radius: 2px; font-size: 12px; }
@@ -209,16 +210,16 @@ export function PreviewPanel() {
       </div>
 
       <div className="flex-1 overflow-auto bg-gray-100 p-2 md:p-4">
-        <div className="w-full overflow-x-auto">
+        <div className="w-full overflow-hidden">
           <div
-            className="mx-auto bg-white shadow-lg"
+            className="mx-auto bg-white shadow-lg overflow-hidden"
             style={{ width: "595px", minHeight: "842px" }}
           >
             <iframe
               ref={iframeRef}
               title="PDF Preview"
-              className="w-full border-0"
-              style={{ height: "842px" }}
+              className="w-full border-0 block"
+              style={{ height: "842px", maxWidth: "595px" }}
               sandbox="allow-same-origin allow-scripts"
             />
           </div>

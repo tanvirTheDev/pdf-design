@@ -254,6 +254,18 @@ export function RichEditor({ value, onChange, placeholder = "Write your content 
           ⊞
         </ToolbarButton>
 
+        {/* Delete table — only when cursor is inside a table */}
+        {editor.isActive("table") && (
+          <>
+            <ToolbarButton
+              title="Delete table"
+              onClick={() => editor.chain().focus().deleteTable().run()}
+            >
+              🗑
+            </ToolbarButton>
+          </>
+        )}
+
         <Sep />
 
         {/* Clear formatting */}

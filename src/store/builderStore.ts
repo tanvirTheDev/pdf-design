@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { devtools, persist } from "zustand/middleware";
+import { devtools } from "zustand/middleware";
+// import { persist } from "zustand/middleware"; // disabled – caching caused issues
 import {
   BuilderState, ContentSettings, DateSettings, ExportSettings,
   FeaturedImageSettings, FooterSettings, HeaderSettings, PageLayoutSettings,
@@ -118,88 +119,69 @@ const defaultState: BuilderState = {
 
 export const useBuilderStore = create<BuilderState & BuilderActions>()(
   devtools(
-    persist(
-      (set) => ({
-        ...defaultState,
+    (set) => ({
+      ...defaultState,
 
-        parseTitles: (raw) => {
-          const lines = raw.split("\n").filter((l) => l.trim().length > 0);
-          const documents: PdfDocument[] = lines.map((title, i) => ({
-            id: String(i + 1),
-            title,
-          }));
-          set({ documents, previewDocumentId: documents[0]?.id ?? null });
-        },
+      parseTitles: (raw) => {
+        const lines = raw.split("\n").filter((l) => l.trim().length > 0);
+        const documents: PdfDocument[] = lines.map((title, i) => ({
+          id: String(i + 1),
+          title,
+        }));
+        set({ documents, previewDocumentId: documents[0]?.id ?? null });
+      },
 
-        setDocuments: (documents) => set({ documents }),
+      setDocuments: (documents) => set({ documents }),
 
-        addDocument: () =>
-          set((state) => ({
-            documents: [...state.documents, { id: generateId(), title: "New Title" }],
-          })),
+      addDocument: () =>
+        set((state) => ({
+          documents: [...state.documents, { id: generateId(), title: "New Title" }],
+        })),
 
-        removeDocument: (id) =>
-          set((state) => ({
-            documents: state.documents.filter((d) => d.id !== id),
-          })),
+      removeDocument: (id) =>
+        set((state) => ({
+          documents: state.documents.filter((d) => d.id !== id),
+        })),
 
-        updateDocumentTitle: (id, title) =>
-          set((state) => ({
-            documents: state.documents.map((d) => d.id === id ? { ...d, title } : d),
-          })),
+      updateDocumentTitle: (id, title) =>
+        set((state) => ({
+          documents: state.documents.map((d) => d.id === id ? { ...d, title } : d),
+        })),
 
-        setContent: (content) =>
-          set((state) => ({ content: { ...state.content, ...content } })),
+      setContent: (content) =>
+        set((state) => ({ content: { ...state.content, ...content } })),
 
-        setTitleSettings: (s) =>
-          set((state) => ({ titleSettings: { ...state.titleSettings, ...s } })),
+      setTitleSettings: (s) =>
+        set((state) => ({ titleSettings: { ...state.titleSettings, ...s } })),
 
-        setHeader: (s) =>
-          set((state) => ({ header: { ...state.header, ...s } })),
+      setHeader: (s) =>
+        set((state) => ({ header: { ...state.header, ...s } })),
 
-        setFooter: (s) =>
-          set((state) => ({ footer: { ...state.footer, ...s } })),
+      setFooter: (s) =>
+        set((state) => ({ footer: { ...state.footer, ...s } })),
 
-        setPageNumbers: (s) =>
-          set((state) => ({ pageNumbers: { ...state.pageNumbers, ...s } })),
+      setPageNumbers: (s) =>
+        set((state) => ({ pageNumbers: { ...state.pageNumbers, ...s } })),
 
-        setPageLayout: (s) =>
-          set((state) => ({ pageLayout: { ...state.pageLayout, ...s } })),
+      setPageLayout: (s) =>
+        set((state) => ({ pageLayout: { ...state.pageLayout, ...s } })),
 
-        setDateSettings: (s) =>
-          set((state) => ({ dateSettings: { ...state.dateSettings, ...s } })),
+      setDateSettings: (s) =>
+        set((state) => ({ dateSettings: { ...state.dateSettings, ...s } })),
 
-        setFeaturedImage: (s) =>
-          set((state) => ({ featuredImage: { ...state.featuredImage, ...s } })),
+      setFeaturedImage: (s) =>
+        set((state) => ({ featuredImage: { ...state.featuredImage, ...s } })),
 
-        setStyle: (s) =>
-          set((state) => ({ style: { ...state.style, ...s } })),
+      setStyle: (s) =>
+        set((state) => ({ style: { ...state.style, ...s } })),
 
-        setExport: (s) =>
-          set((state) => ({ export: { ...state.export, ...s } })),
+      setExport: (s) =>
+        set((state) => ({ export: { ...state.export, ...s } })),
 
-        setGenerating: (isGenerating) => set({ isGenerating }),
-        setProgress: (generationProgress) => set({ generationProgress }),
-        setPreviewDocument: (previewDocumentId) => set({ previewDocumentId }),
-      }),
-      {
-        name: "pdf-builder",
-        partialize: (state) => ({
-          documents: state.documents,
-          content: state.content,
-          featuredImage: { ...state.featuredImage, uploadedFile: undefined },
-          titleSettings: state.titleSettings,
-          header: state.header,
-          footer: state.footer,
-          pageNumbers: state.pageNumbers,
-          pageLayout: state.pageLayout,
-          dateSettings: state.dateSettings,
-          style: state.style,
-          export: state.export,
-          previewDocumentId: state.previewDocumentId,
-        }),
-      }
-    ),
+      setGenerating: (isGenerating) => set({ isGenerating }),
+      setProgress: (generationProgress) => set({ generationProgress }),
+      setPreviewDocument: (previewDocumentId) => set({ previewDocumentId }),
+    }),
     { name: "pdf-builder" }
   )
 );
