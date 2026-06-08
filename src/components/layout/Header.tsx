@@ -27,6 +27,21 @@ export function Header({ sidebarOpen, onToggleSidebar }: HeaderProps) {
       <span className="ml-1 text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium hidden sm:inline">
         SEO Agency
       </span>
+
+      {/* Branding — right side */}
+      <div className="ml-auto flex items-center gap-1.5 text-xs text-gray-400 hidden sm:flex">
+        <span>Built by</span>
+        <span className="font-semibold text-gray-600">Tanvir Ahamed</span>
+        <span>·</span>
+        <a
+          href="https://datafever.technology"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-blue-600 hover:text-blue-700 hover:underline transition-colors"
+        >
+          DataFever Technology
+        </a>
+      </div>
     </header>
   );
 }
