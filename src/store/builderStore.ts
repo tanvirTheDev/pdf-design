@@ -123,7 +123,7 @@ export const useBuilderStore = create<BuilderState & BuilderActions>()(
         ...defaultState,
 
         parseTitles: (raw) => {
-          const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+          const lines = raw.split("\n").filter((l) => l.trim().length > 0);
           const documents: PdfDocument[] = lines.map((title, i) => ({
             id: String(i + 1),
             title,
